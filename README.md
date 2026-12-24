@@ -2,7 +2,7 @@
 
 Marketing, support, and legal website for **Holdout** — the proof-based habit arena where rivals can also complete and win together.
 
-Live domain: **holdout.hamitcf.info**
+Live domain: **holdout.hamitcf.com**
 
 ## Pages
 
