@@ -21,7 +21,7 @@ assert(count(index, /<h1(?:\s|>)/gi) === 1, "home must have one h1");
 assert(count(index, /<main(?:\s|>)/gi) === 1, "home must have one main landmark");
 assert(/class=["'][^"']*skip-link/.test(index), "home must have a skip link");
 assert(/id=["']winning["']/.test(index), "home must retain a dedicated winning-rules section");
-assert(/Co-Win/i.test(index) && /ORTAK GALİBİYET/.test(index), "home must explain Co-Win in EN/TR");
+assert(/Co-Win/i.test(index) && /Ortak galibiyet/.test(index), "home must explain Co-Win in EN/TR");
 assert(/1\.5(?:×|x)/i.test(index), "home must explain the 1.5× reward");
 assert(/100 victory XP/.test(index) && /eligible 7\+ day wager duels/.test(index) && /server rewards are active/.test(index), "Co-Win copy must retain backend eligibility and activation limits");
 assert(/single winner receives the full Spark pot/.test(index), "single-winner copy must explain the full-pot payout");

@@ -1,8 +1,8 @@
 /* ============================================================
    HOLDOUT - site interactions
    - Bilingual toggle (EN / TR) persisted in localStorage
-   - Mobile nav, FAQ accordion, pricing and currency toggles
-   - Scroll reveal + animated stat counters
+   - Mobile nav, waitlist form, FAQ accordion
+   - Duel board and proof review demos
    ============================================================ */
 (function () {
   "use strict";
@@ -45,7 +45,7 @@
     // Update form placeholders
     document.querySelectorAll('.waitlist-form .input').forEach(function(input) {
       if (input.type === "email") {
-        input.setAttribute("place" + "holder", lang === "tr" ? "E-posta adresin" : "Your email address");
+        input.setAttribute("place" + "holder", lang === "tr" ? "ornek@eposta.com" : "you@example.com");
       }
     });
   }
@@ -80,7 +80,7 @@
       });
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || !nav.classList.contains("open")) return;
       nav.classList.remove("open");
       burger.setAttribute("aria-expanded", "false");
       burger.focus();
@@ -134,67 +134,65 @@
     }, 20);
   });
 
-  /* ---------- Pricing billing toggle ---------- */
-  var bill = document.querySelector(".bill-toggle");
-  if (bill) {
-    bill.addEventListener("click", function (e) {
-      var b = e.target.closest("button");
-      if (!b) return;
-      bill.querySelectorAll("button").forEach(function (x) { x.classList.remove("active"); });
-      b.classList.add("active");
-      var plan = b.getAttribute("data-plan"); // monthly | yearly | lifetime
-      document.querySelectorAll("[data-price]").forEach(function (el) {
-        el.style.display = el.getAttribute("data-price") === plan ? "" : "none";
+  /* ---------- Duel board: who reaches day 21? ---------- */
+  var board = document.querySelector("[data-board]");
+  if (board) {
+    var DAYS = 21;
+    var outcomes = document.querySelector("[data-outcomes]");
+    var boardStatus = document.querySelector("[data-board-status]");
+
+    board.querySelectorAll("[data-days]").forEach(function (row) {
+      for (var d = 1; d <= DAYS; d++) {
+        var cell = document.createElement("span");
+        cell.textContent = d;
+        cell.style.setProperty("--i", d);
+        row.appendChild(cell);
+      }
+    });
+
+    var renderBoard = function (announce) {
+      var finished = 0;
+      board.querySelectorAll("[data-player]").forEach(function (control) {
+        var done = control.getAttribute("aria-checked") === "true";
+        var row = board.querySelector('[data-days="' + control.getAttribute("data-player") + '"]');
+        var miss = done ? DAYS + 1 : Number(row.getAttribute("data-miss"));
+        if (done) finished++;
+        Array.prototype.forEach.call(row.children, function (cell, index) {
+          cell.className = index + 1 < miss ? "is-done" : index + 1 === miss ? "is-miss" : "";
+        });
       });
+      var result = ["none", "one", "both"][finished];
+      outcomes.querySelectorAll("[data-outcome]").forEach(function (el) {
+        var active = el.getAttribute("data-outcome") === result;
+        el.classList.toggle("is-active", active);
+        if (active && announce) {
+          boardStatus.textContent = el.querySelector('h3 [lang="' + (currentLang() === "tr" ? "tr" : "en") + '"]').textContent;
+        }
+      });
+    };
+
+    board.addEventListener("click", function (e) {
+      var control = e.target.closest("[data-player]");
+      if (!control) return;
+      control.setAttribute("aria-checked", control.getAttribute("aria-checked") === "true" ? "false" : "true");
+      renderBoard(true);
+    });
+    renderBoard(false);
+  }
+
+  /* ---------- Proof review demo ---------- */
+  var proof = document.querySelector("[data-proof]");
+  if (proof) {
+    proof.addEventListener("click", function (e) {
+      var choice = e.target.closest("[data-verdict]");
+      if (!choice) return;
+      var verdict = choice.getAttribute("data-verdict");
+      if (verdict) proof.setAttribute("data-state", verdict);
+      else proof.removeAttribute("data-state");
+      // The pressed button is now hidden, so move focus to its counterpart
+      proof.querySelector(verdict ? '[data-verdict=""]' : '[data-verdict="approve"]').focus({ preventScroll: true });
     });
   }
-
-  /* ---------- Scroll reveal ---------- */
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && reveals.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  /* ---------- Animated counters ---------- */
-  function animateCount(el) {
-    var target = parseFloat(el.getAttribute("data-count"));
-    var suffix = el.getAttribute("data-suffix") || "";
-    var dur = 1100, start = null;
-    function tick(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  var counters = document.querySelectorAll("[data-count]");
-  if ("IntersectionObserver" in window && counters.length) {
-    var co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { animateCount(en.target); co.unobserve(en.target); }
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function (el) { co.observe(el); });
-  }
-
-  /* ---------- Apple Design: Fluid Touch & Pointer Interactions ---------- */
-  // Apple Rule 1: Respond on pointer-down instantly with 1:1 tactile feedback
-  document.querySelectorAll(".btn, .store-badge, .feature, .plan, .winning-card, .brand, .app-cta--demo, .invite-link--demo").forEach(function (el) {
-    el.addEventListener("pointerdown", function (e) {
-      if (el.setPointerCapture && e.pointerId) {
-        try { el.setPointerCapture(e.pointerId); } catch (err) {}
-      }
-    }, { passive: true });
-  });
 
   /* ---------- Footer year ---------- */
   var yr = document.querySelector("[data-year]");

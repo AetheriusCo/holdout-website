@@ -6,7 +6,8 @@
   <title>Holdout - Düello daveti</title>
   <meta name="description" content="Bir arkadaşın seni Holdout'ta alışkanlık düellosuna davet etti." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#080810" />
+  <meta name="theme-color" content="#EFEDFE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#110F2B" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://holdout.hamitcf.com/i/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://holdout.hamitcf.com/i/" />
@@ -15,9 +16,9 @@
   <meta property="og:site_name" content="HOLDOUT" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:image" content="https://holdout.hamitcf.com/og-duel-20260723.png" />
-  <meta property="og:image:url" content="https://holdout.hamitcf.com/og-duel-20260723.png" />
-  <meta property="og:image:secure_url" content="https://holdout.hamitcf.com/og-duel-20260723.png" />
+  <meta property="og:image" content="https://holdout.hamitcf.com/og-duel-20261225.png" />
+  <meta property="og:image:url" content="https://holdout.hamitcf.com/og-duel-20261225.png" />
+  <meta property="og:image:secure_url" content="https://holdout.hamitcf.com/og-duel-20261225.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,59 +27,24 @@
   <meta name="twitter:title" content="Holdout - Düello daveti" />
   <meta name="twitter:description" content="Bir arkadaşın seni Holdout'ta alışkanlık düellosuna davet etti." />
   <meta name="twitter:url" content="https://holdout.hamitcf.com/i/" />
-  <meta name="twitter:image" content="https://holdout.hamitcf.com/og-duel-20260723.png" />
+  <meta name="twitter:image" content="https://holdout.hamitcf.com/og-duel-20261225.png" />
   <meta name="twitter:image:alt" content="Holdout 1v1 alışkanlık düellosu davet kartı" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="../assets/app-icon.png" />
-  <style>
-    :root { --bg:#080810; --card:#141424; --lime:#7BF082; --orange:#FF6B35; --text:#EEEEFF; --text2:#7070A0; --border:rgba(255,255,255,.08); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body {
-      background:
-        radial-gradient(700px 360px at 50% -10%, rgba(123,240,130,.10), transparent 60%),
-        var(--bg);
-      color:var(--text); font-family:"Plus Jakarta Sans",system-ui,sans-serif;
-      min-height:100vh; min-height:100svh; display:grid; place-items:center; padding:24px; text-align:center;
-    }
-    .card {
-      width:100%; max-width:420px; background:var(--card); border:1px solid var(--border);
-      border-radius:26px; padding:38px 28px; box-shadow:0 30px 80px -40px rgba(0,0,0,.9);
-    }
-    .brand { font-family:"Bebas Neue"; font-size:30px; letter-spacing:1.5px; display:flex; gap:10px; justify-content:center; align-items:center; margin-bottom:26px; }
-    .brand img { width:30px; height:30px; border-radius:8px; }
-    .duel-mark { width:78px; height:78px; margin:0 auto 14px; display:grid; place-items:center; border-radius:24px; background:rgba(123,240,130,.08); border:1px solid rgba(123,240,130,.22); color:var(--lime); }
-    h1 { font-family:"Bebas Neue"; font-weight:400; font-size:40px; letter-spacing:1px; line-height:1.05; }
-    p { color:var(--text2); font-size:16px; line-height:1.6; margin:14px auto 28px; max-width:320px; }
-    .btn {
-      display:block; width:100%; padding:16px; border-radius:16px; font-weight:700; font-size:17px;
-      font-family:inherit; border:0; cursor:pointer; text-decoration:none;
-      background:var(--lime); color:#061206; box-shadow:0 0 18px rgba(123,240,130,.3);
-    }
-    .btn:active { transform:translateY(1px); }
-    .alt { display:inline-block; margin-top:18px; color:var(--text2); font-size:14px; text-decoration:none; }
-    .alt b { color:var(--lime); }
-    .err { color:var(--orange); font-weight:600; }
-    .foot { margin-top:22px; font-size:12px; color:#3A3A60; }
-  </style>
+  <link rel="preload" href="../assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../styles.css?v=20261225" />
+  <link rel="icon" type="image/png" href="../assets/icon-192.png" />
 </head>
-<body>
-  <div class="card">
-    <div class="brand"><img src="../assets/app-icon.png" alt="" /> HOLDOUT</div>
-    <div class="duel-mark" aria-hidden="true">
-      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14.5 4.5 19 9l-9.5 9.5-4 1 1-4L16 6" />
-        <path d="m5 5 14 14M15 5l4 4M5 15l4 4" />
-      </svg>
-    </div>
-    <h1>Bir düelloya<br />davet edildin</h1>
-    <p id="sub">Bir arkadaşın seni Holdout'ta meydan okuyor - alışkanlık düellosu. Kim önce koparırsa kaybeder.</p>
-
-    <a id="open" class="btn" href="#">Uygulamada aç</a>
-    <a class="alt" href="../index.html">Uygulaman yok mu? <b>Holdout'u keşfet →</b></a>
-
-    <div class="foot">Bağlantı açılmıyorsa Holdout'u kurup bu sayfaya tekrar dön.</div>
+<body class="invite">
+  <main>
+    <a class="brand" href="../index.html">HOLDOUT</a>
+    <h1>Bir düelloya davet edildin.</h1>
+    <p id="sub">Arkadaşın seni bir alışkanlık yarışına çağırıyor. İkiniz de tamamlarsanız ikiniz de kazanırsınız. Biri bırakırsa dayanan kazanır.</p>
+    <a id="open" class="btn btn--primary" href="#">Uygulamada aç</a>
+    <a class="alt" href="../index.html">Uygulaman yok mu? Holdout'u keşfet</a>
+    <p class="foot">Bağlantı açılmıyorsa Holdout'u kurup bu sayfaya tekrar dön.</p>
+  </main>
+  <div class="lanes" aria-hidden="true">
+    <div class="lane lane--you" style="--days:21"><span class="lane__run"><span class="lane__name">Sen</span></span></div>
+    <div class="lane lane--rival" style="--days:21"><span class="lane__run"><span class="lane__name">Arkadaşın</span></span></div>
   </div>
 
   <script>

@@ -8,7 +8,8 @@
   <meta name="description"
     content="Build or quit habits through proof-based duels. Complete together for a Co-Win; eligible wager duels can earn a 1.5× Spark return." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#080810" />
+  <meta name="theme-color" content="#EFEDFE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#110F2B" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://holdout.hamitcf.com/" />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -19,21 +20,21 @@
   <meta property="og:site_name" content="HOLDOUT" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="tr_TR" />
-  <meta property="og:image" content="https://holdout.hamitcf.com/og-home-20260723.png" />
-  <meta property="og:image:url" content="https://holdout.hamitcf.com/og-home-20260723.png" />
-  <meta property="og:image:secure_url" content="https://holdout.hamitcf.com/og-home-20260723.png" />
+  <meta property="og:image" content="https://holdout.hamitcf.com/og-home-20261225.png" />
+  <meta property="og:image:url" content="https://holdout.hamitcf.com/og-home-20261225.png" />
+  <meta property="og:image:secure_url" content="https://holdout.hamitcf.com/og-home-20261225.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Holdout habit duel app with the message Duel your habit, prove it daily" />
+  <meta property="og:image:alt" content="Holdout: win together, or outlast your rival" />
   <!-- X / Twitter cards. Threads and Instagram use the Open Graph tags above. -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="HOLDOUT - Win together, or outlast your rival" />
   <meta name="twitter:description"
     content="Build or quit habits with proof-based duels. Complete together for a Co-Win, or outlast your rival." />
   <meta name="twitter:url" content="https://holdout.hamitcf.com/" />
-  <meta name="twitter:image" content="https://holdout.hamitcf.com/og-home-20260723.png" />
-  <meta name="twitter:image:alt" content="Holdout habit duel app with the message Duel your habit, prove it daily" />
+  <meta name="twitter:image" content="https://holdout.hamitcf.com/og-home-20261225.png" />
+  <meta name="twitter:image:alt" content="Holdout: win together, or outlast your rival" />
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"Holdout","url":"https://holdout.hamitcf.com/","logo":"https://holdout.hamitcf.com/assets/app-icon.png","description":"A proof-based competitive habit app where rivals can complete and win together."}
   </script>
@@ -47,44 +48,31 @@
       } catch (e) { document.documentElement.classList.add("lang-en"); }
     })();
   </script>
-  <!-- Icons for the app -->
-  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-  <link rel="stylesheet" href="styles.css?v=20260809-apple-2" />
-  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="preload" href="assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261225" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
 </head>
-
 <body data-page="home">
   <a class="skip-link" href="#main-content"><span lang="en">Skip to content</span><span lang="tr">İçeriğe geç</span></a>
 
-  <!-- ===================== NAV ===================== -->
   <header class="nav">
     <div class="container nav__inner">
-      <a class="brand" href="index.html">
-        <span style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:#fff">HOLD<span
-            style="color:#7BF082">OUT</span></span>
-      </a>
-
+      <a class="brand" href="index.html">HOLDOUT</a>
       <nav class="nav__links" id="primary-navigation" aria-label="Primary">
-        <a href="#winning"><span lang="en">Winning rules</span><span lang="tr">Kazanma kuralları</span></a>
-        <a href="#features"><span lang="en">Features</span><span lang="tr">Özellikler</span></a>
+        <a href="#winning"><span lang="en">How you win</span><span lang="tr">Nasıl kazanılır</span></a>
         <a href="#how"><span lang="en">How it works</span><span lang="tr">Nasıl çalışır</span></a>
-        <a href="#pricing"><span lang="en">Premium</span><span lang="tr">Premium</span></a>
+        <a href="#features"><span lang="en">Features</span><span lang="tr">Özellikler</span></a>
+        <a href="#pricing">Premium</a>
         <a href="support.html"><span lang="en">Support</span><span lang="tr">Destek</span></a>
       </nav>
-
       <div class="nav__actions">
         <div class="lang-toggle" role="group" aria-label="Language">
-          <button type="button" data-lang="en">EN</button>
-          <button type="button" data-lang="tr">TR</button>
+          <button type="button" data-lang="en" aria-label="English">EN</button>
+          <button type="button" data-lang="tr" aria-label="Türkçe">TR</button>
         </div>
-        <a class="btn btn--primary" href="#waitlist">
-          <span lang="en">Join the waitlist</span><span lang="tr">Bekleme listesine katıl</span>
-        </a>
+        <a class="btn" href="#waitlist"><span lang="en">Join the waitlist</span><span lang="tr">Bekleme listesine katıl</span></a>
         <button class="nav__burger" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 6h18M3 12h18M3 18h18" />
-          </svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         </button>
       </div>
     </div>
@@ -92,498 +80,224 @@
 
   <main id="main-content">
 
-  <!-- ===================== HERO ===================== -->
+  <!-- HERO -->
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <h1>
-          <span lang="en"><span class="lime">Win together,</span><br /><span class="stroke">or outlast</span><br />your rival.</span>
-          <span lang="tr"><span class="lime">Birlikte kazanın,</span><br /><span class="stroke">ya da rakibinden</span><br />uzun dayan.</span>
-        </h1>
+        <h1><span lang="en">Win together, or outlast your rival.</span><span lang="tr">Birlikte kazanın ya da rakibinden uzun dayan.</span></h1>
+        <p class="hero__sub"><span lang="en">Holdout turns a habit into a race with a friend. Build a good one or quit a bad one, and show up every day with proof. If you both finish, you both win.</span><span lang="tr">Holdout bir alışkanlığı arkadaşınla yarışa çevirir. İyi bir alışkanlık kazan ya da kötüsünü bırak, her gün kanıtınla gel. İkiniz de bitirirseniz ikiniz de kazanırsınız.</span></p>
 
-        <p class="hero__sub">
-          <span lang="en">Build a good habit or quit a bad one through a shared race. Show up with proof. If both complete every required day, <strong>both win</strong>; eligible wager duels can also earn a 1.5× Spark return.</span>
-          <span lang="tr">İyi bir alışkanlık kazan ya da kötü bir alışkanlığı birlikte bırak. Kanıtınla devam et. İkiniz de gerekli her günü tamamlarsanız <strong>ikiniz de kazanırsınız</strong>; uygun Spark bahisli düellolar ayrıca 1.5× Spark dönüşü kazanabilir.</span>
-        </p>
-
-        <div class="hero__cta" id="waitlist">
+        <div id="waitlist">
           <form class="waitlist-form" action="https://formspree.io/f/mbdejlkb" method="POST">
-            <label class="waitlist-form__label" for="hero-waitlist-email"><span lang="en">Email address</span><span lang="tr">E-posta adresi</span></label>
+            <label for="hero-waitlist-email"><span lang="en">Email address</span><span lang="tr">E-posta adresi</span></label>
             <div class="waitlist-form__row">
-              <input id="hero-waitlist-email" type="email" name="email" class="input" placeholder="Your email address" required />
-              <button type="submit" class="btn btn--primary">
-                <span lang="en">Join the waitlist</span><span lang="tr">Bekleme listesine katıl</span>
-              </button>
+              <input id="hero-waitlist-email" type="email" name="email" class="input" placeholder="you@example.com" autocomplete="email" required />
+              <button type="submit" class="btn btn--primary"><span lang="en">Join the waitlist</span><span lang="tr">Bekleme listesine katıl</span></button>
             </div>
-            <p class="waitlist-form__note">
-              <span lang="en">Release and early-access updates only. This is a waitlist, not an immediate download.</span>
-              <span lang="tr">Yalnız release ve erken erişim haberleri. Bu bir bekleme listesidir, hemen indirme değildir.</span>
-            </p>
             <p class="waitlist-form__status" aria-live="polite" data-form-status></p>
           </form>
-          <div class="store-badges store-badges--disabled" aria-label="Store availability">
-            <span class="store-badge" data-store-badge aria-disabled="true"><span class="store-badge__txt"><span class="store-badge__small"><span lang="en">Coming soon on</span><span lang="tr">Yakında</span></span><span class="store-badge__big">App Store</span></span></span>
-            <span class="store-badge" data-store-badge aria-disabled="true"><span class="store-badge__txt"><span class="store-badge__small"><span lang="en">Coming soon on</span><span lang="tr">Yakında</span></span><span class="store-badge__big">Google Play</span></span></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Phone mockup -->
-      <div class="phone-wrap">
-        <div class="product-stage">
-          <div class="phone phone--hero">
-            <div class="phone__screen phone__screen--hero">
-              <img class="hero-mockup" lang="en" src="./assets/mockup-full.webp?v=20260804" width="698" height="1516" fetchpriority="high" decoding="async"
-                alt="Current Holdout app home and duel screen in English">
-              <img class="hero-mockup" lang="tr" src="./assets/mockup-full-tr.webp?v=20260804" width="698" height="1516" loading="lazy" decoding="async"
-                alt="Güncel Türkçe Holdout ana sayfa ve düello ekranı">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <a href="#more" class="hero__cue" aria-label="Scroll down">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-        <path d="M6 9l6 6 6-6" />
-      </svg>
-    </a>
-  </section>
-
-  <!-- ===================== STATS ===================== -->
-  <section class="section section--tight" id="more">
-    <div class="container">
-      <div class="stats reveal">
-        <div class="stat">
-          <div class="n"><ion-icon name="checkmark-done-outline"></ion-icon></div>
-          <div class="l"><span lang="en">Shared 1v1 habit races</span><span lang="tr">Ortak 1v1 alışkanlık yarışları</span></div>
-        </div>
-        <div class="stat">
-          <div class="n">XP</div>
-          <div class="l"><span lang="en">Levels, quests, weekly momentum</span><span lang="tr">Level, görev, haftalık momentum</span>
-          </div>
-        </div>
-        <div class="stat">
-          <div class="n">SPK</div>
-          <div class="l"><span lang="en">Spark for wagers, freezes, cosmetics</span><span lang="tr">Bahis, freeze ve kozmetik için Spark</span></div>
-        </div>
-        <div class="stat">
-          <div class="n">TR/EN</div>
-          <div class="l"><span lang="en">Localized for English and Turkish</span><span lang="tr">İngilizce ve Türkçe lokalize</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== WINNING RULES ===================== -->
-  <section class="section winning" id="winning">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow"><span lang="en">The winning contract</span><span lang="tr">Kazanma sözleşmesi</span></span>
-        <h2 class="display" style="margin-top:16px"><span lang="en">Competition starts it.<br><span class="lime">Completion wins it.</span></span><span lang="tr">Rekabet başlatır.<br><span class="lime">Tamamlamak kazandırır.</span></span></h2>
-        <p><span lang="en">Holdout can crown one winner, but the best outcome is two people becoming more consistent together.</span><span lang="tr">Holdout tek bir kazanan çıkarabilir; ama en iyi sonuç iki kişinin birlikte daha istikrarlı hale gelmesidir.</span></p>
-      </div>
-      <div class="winning-grid reveal">
-        <article class="winning-card winning-card--cowin"><span class="winning-card__number">01</span><strong>1.5×</strong><h3><span lang="en">Both complete</span><span lang="tr">İki taraf da tamamlar</span></h3><p><span lang="en">Both receive a win and 100 victory XP. In eligible 7+ day wager duels, each gets their stake back plus a 50% Spark bonus when server rewards are active; open disputes or overlapping pair wagers are not eligible.</span><span lang="tr">İki taraf da galibiyet ve 100 galibiyet XP'si alır. Uygun 7+ günlük Spark bahisli düellolarda, sunucu ödülleri etkinken herkes kendi bahis payını ve %50 Spark bonusunu geri alır; açık itiraz veya aynı çiftin çakışan bahisleri uygun değildir.</span></p><span class="winning-card__status"><span lang="en">CO-WIN</span><span lang="tr">ORTAK GALİBİYET</span></span></article>
-        <article class="winning-card"><span class="winning-card__number">02</span><strong>1</strong><h3><span lang="en">One completes</span><span lang="tr">Bir taraf tamamlar</span></h3><p><span lang="en">The player who completes wins. In a wager duel, the single winner receives the full Spark pot.</span><span lang="tr">Tamamlayan oyuncu kazanır. Spark bahisli bir düelloda tek kazanan tüm Spark havuzunu alır.</span></p><span class="winning-card__status blue"><span lang="en">ONE WINNER</span><span lang="tr">TEK KAZANAN</span></span></article>
-        <article class="winning-card"><span class="winning-card__number">03</span><strong>0</strong><h3><span lang="en">Neither completes</span><span lang="tr">İki taraf da tamamlamaz</span></h3><p><span lang="en">No winner reward is created. Learn, reset, and return with a stronger challenge.</span><span lang="tr">Kazanan ödülü oluşmaz. Öğren, yeniden kur ve daha güçlü bir challenge ile dön.</span></p><span class="winning-card__status orange"><span lang="en">NO WINNER</span><span lang="tr">KAZANAN YOK</span></span></article>
-      </div>
-      <div class="rounding-note reveal"><span aria-hidden="true">↑</span><p><strong><span lang="en">No decimal rewards.</span><span lang="tr">Ondalıklı ödül yok.</span></strong> <span lang="en">Spark and XP are always whole numbers. Any fractional result is rounded up.</span><span lang="tr">Spark ve XP her zaman tam sayıdır. Kesirli sonuçlar yukarı yuvarlanır.</span></p></div>
-    </div>
-  </section>
-
-  <!-- ===================== WHY ===================== -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow"><span lang="en">Why Holdout</span><span lang="tr">Neden Holdout?</span></span>
-        <h2 class="display" style="margin-top:18px">
-          <span lang="en">Tracking isn't the hard part.<br /><span class="lime">Following through is.</span></span>
-          <span lang="tr">Zor olan takip etmek değil.<br /><span class="lime">Devam edebilmek.</span></span>
-        </h2>
-        <p>
-          <span lang="en"><strong>HOLD<span class="lime">OUT</span></strong> gives every day a clear finish line: a
-            check-in, proof when it matters, and someone who notices whether you showed up.</span>
-          <span lang="tr"><strong>HOLD<span class="lime">OUT</span></strong> her güne net bir bitiş çizgisi koyar:
-            check-in, gerektiğinde kanıt ve o gün gerçekten devam edip etmediğini gören biri.</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  
-
-  <!-- ===================== FEATURES ===================== -->
-  <section class="section" id="features" style="padding-top:0">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow"><span lang="en">Inside Holdout</span><span lang="tr">Holdout'un içinde</span></span>
-        <h2 class="display" style="margin-top:16px">
-          <span lang="en">Everything comes back to<br /><span class="lime">one question: did you do it?</span></span>
-          <span lang="tr">Her şey tek bir soruya dönüyor:<br /><span class="lime">Yaptın mı?</span></span>
-        </h2>
-      </div>
-
-      <div class="feature-grid">
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <div class="ico"><ion-icon name="git-compare-outline"></ion-icon></div>
-            <h3><span lang="en">Shared duel timeline</span><span lang="tr">Ortak düello zaman çizgisi</span></h3>
-            <p><span lang="en">Both players race on the same habit timeline. Invite by search, friend graph, or shared
-                link, then watch the rivalry move day by day.</span><span lang="tr">İki oyuncu aynı alışkanlık
-                çizgisinde yarışır. Arama, arkadaş listesi veya paylaşım linkiyle davet et; rekabeti gün gün izle.</span></p>
-          </div>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <div class="ico"><ion-icon name="podium-outline"></ion-icon></div>
-            <div class="feature-text">
-              <h3><span lang="en">Weekly XP leagues</span><span lang="tr">Haftalık XP ligleri</span></h3>
-              <p><span lang="en">Weekly XP sets your rank while lifetime XP powers your level. Finish high to move up
-                  and share the result when the week closes.</span><span lang="tr">Haftalık XP sıralamanı, toplam XP
-                  ise seviyeni belirler. Haftayı yukarıda bitir, üst lige çık ve sonucunu paylaş.</span></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <div class="ico"><ion-icon name="person-add-outline"></ion-icon></div>
-            <div class="feature-text">
-              <h3><span lang="en">Referral crew rewards</span><span lang="tr">Referans ekibi ödülleri</span></h3>
-              <p><span lang="en">Invite friends with a personal link or six-character referral code. Qualified new members advance referral milestones without a stale static reward promise.</span><span lang="tr">Arkadaşlarını kişisel linkin veya 6 karakter referans kodunla davet et. Uygun yeni üyeler, eskiyen sabit bir ödül vaadi olmadan referans kilometre taşlarını ilerletir.</span></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <div class="ico"><ion-icon name="albums-outline"></ion-icon></div>
-            <h3><span lang="en">Story-style proof review</span><span lang="tr">Story tarzı kanıt kontrolü</span></h3>
-            <p><span lang="en">Photo proofs open full-screen. The opponent can approve fast, dispute with a warning,
-                and trigger a rebuttal flow if the proof feels off.</span><span lang="tr">Fotoğraf kanıtları tam ekran
-                story gibi açılır. Rakip hızlıca onay verebilir, uyarılı biçimde itiraz edebilir ve gerekirse rebuttal
-                akışını başlatır.</span></p>
-          </div>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <div class="ico"><ion-icon name="speedometer-outline"></ion-icon></div>
-            <h3><span lang="en">Photo and quantity check-ins</span><span lang="tr">Fotoğraf ve sayısal check-in</span></h3>
-            <p><span lang="en">Proof-based habits use the camera. Quantity habits use daily goals and direct progress
-                logging for steps, water, pages, reps, and more.</span><span lang="tr">Kanıt isteyen alışkanlıklar
-                kamerayı kullanır. Sayısal alışkanlıklar ise adım, su, sayfa, tekrar gibi günlük hedeflerle direkt
-                ilerleme girer.</span></p>
-          </div>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <div class="ico"><ion-icon name="flash-outline"></ion-icon></div>
-            <h3><span lang="en">XP, levels, Spark economy</span><span lang="tr">XP, level ve Spark ekonomisi</span></h3>
-            <p><span lang="en">Confirmed progress turns into lifetime XP. Daily quests, weekly quests, duel wins, level
-                rewards, Spark chests, wagers, and streak freezes all sit in the same loop.</span><span lang="tr">Onaylı
-                ilerleme kalıcı XP'ye dönüşür. Günlük görev, haftalık görev, düello galibiyeti, level ödülleri, Spark
-                chest'leri, bahis ve streak freeze aynı loop içinde çalışır.</span></p>
-          </div>
-        </div>
-
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <div class="ico"><ion-icon name="people-outline"></ion-icon></div>
-            <h3><span lang="en">Social feed and friend mode</span><span lang="tr">Sosyal feed ve arkadaş modu</span></h3>
-            <p><span lang="en">Share wins, streaks, duel starts, and milestone posts to the feed. Explore everyone or
-                filter down to friends only when you want a tighter circle.</span><span lang="tr">Galibiyet, seri,
-                düello başlangıcı ve milestone post'larını feed'e paylaş. İstersen herkesi keşfet, istersen sadece
-                arkadaş çevrene daralt.</span></p>
-          </div>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <div class="ico"><ion-icon name="bag-handle-outline"></ion-icon></div>
-            <div class="feature-text">
-            <h3><span lang="en">Quest hub, shop, and freezes</span><span lang="tr">Görev hub'ı, shop ve freeze</span></h3>
-            <p><span lang="en">The app already includes an active quest hub, Spark shop, cosmetics, premium Spark
-                bundles, and streak freeze inventory management.</span><span lang="tr">App içinde şimdiden aktif görev
-                hub'ı, Spark shop, kozmetikler, premium Spark bundle'ları ve streak freeze envanter yönetimi var.</span></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <div class="ico"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
-            <div class="feature-text">
-              <h3><span lang="en">Privacy and moderation tools</span><span lang="tr">Gizlilik ve moderasyon araçları</span></h3>
-              <p><span lang="en">Sensitive duels can stay off the public feed. Players can report proof, block users,
-                  and route disputes into rebuttal or admin review flows.</span><span lang="tr">Hassas düellolar herkese
-                  açık feed'den gizlenebilir. Oyuncular kanıt bildirebilir, kullanıcı engelleyebilir ve itirazları
-                  rebuttal veya admin incelemesine taşıyabilir.</span></p>
-            </div>
-          </div>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-inner">
-            <span class="premium-tag">Premium</span>
-            <div class="ico"><ion-icon name="diamond-outline"></ion-icon></div>
-            <div class="feature-text">
-              <h3><span lang="en">More control with Premium</span><span lang="tr">Premium ile daha fazla kontrol</span></h3>
-              <p><span lang="en">Premium removes ads and unlocks unlimited active duels, advanced stats, photo avatars,
-                  larger freeze capacity, and purchased Spark gifts on paid billing events.</span><span lang="tr">Premium
-                  reklamları kaldırır; sınırsız aktif düello, gelişmiş istatistik, fotoğraf avatar, daha büyük freeze
-                  kapasitesi ve ücretli faturalama anlarında satın alınmış Spark hediyeleri açar.</span></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== HOW IT WORKS ===================== -->
-  <section class="section" id="how" style="padding-top:0">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow"><span lang="en">How it works</span><span lang="tr">Nasıl çalışır</span></span>
-        <h2 class="display" style="margin-top:16px">
-          <span lang="en">A simple rhythm, every day</span>
-          <span lang="tr">Her gün tekrarlanan basit bir ritim</span>
-        </h2>
-      </div>
-
-      <div class="steps reveal">
-        <div class="step">
-          <div class="ico"><ion-icon name="flag-outline"></ion-icon></div>
-          <h3><span lang="en">Set the duel</span><span lang="tr">Düelloyu kur</span></h3>
-          <p><span lang="en">Choose the habit, duration, daily goal if needed, wager if you want, and whether the duel
-              should stay sensitive.</span><span lang="tr">Alışkanlığı, süreyi, gerekiyorsa günlük hedefi, istersen
-              bahsi ve düellonun hassas kalıp kalmayacağını seç.</span></p>
-        </div>
-        <div class="step">
-          <div class="ico"><ion-icon name="camera-outline"></ion-icon></div>
-          <h3><span lang="en">Log and prove it</span><span lang="tr">Gir ve kanıtla</span></h3>
-          <p><span lang="en">For proof habits, capture the check-in. For quantity habits, hit the daily number. Each
-              valid day keeps your streak alive.</span><span lang="tr">Kanıt isteyen alışkanlıklarda check-in'i çek.
-              Sayısal alışkanlıklarda günlük hedefi vur. Her geçerli gün seriyi ayakta tutar.</span></p>
-        </div>
-        <div class="step">
-          <div class="ico"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
-          <h3><span lang="en">Review, reward, repeat</span><span lang="tr">Onayla, ödüllendir, tekrar et</span></h3>
-          <p><span lang="en">The other side reviews the proof. Once approved, XP, Spark, level progress, quests, and
-              feed moments start compounding.</span><span lang="tr">Karşı taraf kanıtı inceler. Onay gelince XP, Spark,
-              level ilerleyişi, görevler ve feed anları üst üste birikmeye başlar.</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== SHOWCASE ===================== -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow"><span lang="en">Inside the app</span><span lang="tr">Uygulamanın içi</span></span>
-        <h2 class="display" style="margin-top:16px">
-          <span lang="en">Check in. Review. Keep going.</span>
-          <span lang="tr">Gir. Kontrol et. Devam et.</span>
-        </h2>
-      </div>
-
-      <div class="showcase reveal">
-        <div class="shot">
-          <div class="shot__title"><span lang="en">Proof review</span><span lang="tr">Kanıt kontrolü</span></div>
-          <div class="shot__sub"><span lang="en"><ion-icon style="color:#7BF082;" name="checkmark-circle"></ion-icon>
-              approve fast, dispute carefully</span><span lang="tr"><ion-icon style="color:#7BF082;"
-                name="checkmark-circle"></ion-icon> hızlı onay, dikkatli itiraz</span>
-          </div>
-          <div class="invite-msg"><span lang="en"><b>Opponent proof:</b> 8:41 PM gym check-in with photo and note.</span><span
-              lang="tr"><b>Rakip kanıtı:</b> 20:41 spor salonu check-in'i, fotoğraf ve not ile.</span></div>
-          <div class="app-cta app-cta--demo" role="button" tabindex="0" style="margin-top:0"><span lang="en">Approve</span><span lang="tr">Onayla</span></div>
-          <div class="invite-link invite-link--demo" role="button" tabindex="0" style="margin-top:10px;background:rgba(255,107,53,.08);border-color:rgba(255,107,53,.2);color:#FF6B35;">
-            <ion-icon name="alert-circle-outline"></ion-icon>
-            <span lang="en">Dispute if the proof is invalid</span><span lang="tr">Kanıt geçersizse itiraz et</span>
-          </div>
-        </div>
-
-        <div class="shot">
-          <div class="shot__title"><span lang="en">Quest hub + wallet</span><span lang="tr">Görev hub'ı + cüzdan</span></div>
-          <div class="shot__sub"><span lang="en">XP and Spark make progress visible</span><span lang="tr">XP ve Spark
-              ilerlemeyi görünür kılar</span></div>
-          <div class="mini-stat"><span class="e"><ion-icon style="color:#7BF082;"
-                name="flash"></ion-icon></span><span lang="en">Daily quest complete</span><span lang="tr">Günlük görev
-              tamam</span><span class="v" style="color:#7BF082">+10 XP</span></div>
-          <div class="mini-stat"><span class="e"><ion-icon style="color:#4E8FFF;"
-                name="snow-outline"></ion-icon></span><span lang="en">Streak freezes</span><span lang="tr">Streak
-              freeze</span><span class="v" style="color:#4E8FFF">2/5</span></div>
-          <div class="mini-stat"><span class="e"><ion-icon style="color:#FF6B35;"
-                name="flame-outline"></ion-icon></span><span lang="en">Wager-ready Spark</span><span lang="tr">Bahse
-              hazır Spark</span><span class="v" style="color:#FF6B35">180</span></div>
-        </div>
-
-        <div class="shot">
-          <div class="shot__title"><span lang="en">Weekly league result</span><span lang="tr">Haftalık lig sonucu</span></div>
-          <div class="shot__sub"><span lang="en">Weekly XP decides the race</span><span lang="tr">Yarışı haftalık XP belirler</span></div>
-          <div style="text-align:center;padding:12px 0">
-            <div style="font-size:48px"><ion-icon style="color:#7BF082;" name="trophy-outline"></ion-icon></div>
-            <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;margin:4px 0">
-              <span lang="en">Finished the week #3</span><span lang="tr">Haftayı #3 bitirdin</span>
-            </div>
-            <div style="font-size:12px;color:#7070A0"><span lang="en">640 weekly XP secured</span><span
-                lang="tr">640 haftalık XP güvenceye alındı</span></div>
-          </div>
-          <div class="app-cta app-cta--demo" role="button" tabindex="0" style="font-size:11px;padding:8px"><span lang="en">Share league result</span><span
-              lang="tr">Lig sonucunu paylaş</span></div>
-          <div style="text-align:center;font-size:11px;color:#7070A0;margin-top:6px"><span lang="en">the next weekly race starts now</span><span lang="tr">yeni haftalık yarış şimdi başlıyor</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== PRICING ===================== -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow"><span lang="en">Premium</span><span lang="tr">Premium</span></span>
-        <h2 class="display" style="margin-top:16px">
-          <span lang="en">Start free.<br /><span class="lime">Store details are coming soon.</span></span>
-          <span lang="tr">Ücretsiz başla.<br /><span class="lime">Mağaza detayları yakında.</span></span>
-        </h2>
-      </div>
-
-      <div class="pricing-toolbar reveal" hidden>
-        <span class="pricing-toolbar__label">
-          <span lang="en">Display currency</span>
-          <span lang="tr">Gösterim para birimi</span>
-        </span>
-        <div class="currency-toggle" role="group" aria-label="Display currency">
-          <button type="button" class="active" aria-pressed="true">USD</button>
-          <button type="button" aria-pressed="false">EUR</button>
-          <button type="button" aria-pressed="false">TRY</button>
-        </div>
-      </div>
-
-      <div class="pricing-grid reveal">
-        <!-- Free -->
-        <div class="plan plan--free">
-          <div lang="en" class="plan__name">Free</div>
-          <div lang="tr" class="plan__name">Ücretsiz</div>
-          <div class="plan__tagline"><span lang="en">Core features for everyday use.</span><span lang="tr">Günlük kullanım için temel özellikler.</span></div>
-          <div class="plan__price"><span class="amt">0</span><span lang="en"
-              class="per">forever</span><span lang="tr" class="per">sonsuza dek</span></div>
-          <ul class="feature-list">
-            <li><span lang="en">Up to 2 active duels</span><span lang="tr">2 aktif düelloya kadar</span></li>
-            <li><span lang="en">Duel creation, review, disputes</span><span lang="tr">Düello oluşturma, inceleme, itiraz</span></li>
-            <li><span lang="en">XP, levels, quests, and Spark wallet</span><span lang="tr">XP, level, görev ve Spark cüzdanı</span></li>
-            <li><span lang="en">Social feed + achievement sharing</span><span lang="tr">Sosyal akış + başarım paylaşımı</span></li>
-            <li><span lang="en">Sensitive duel privacy controls</span><span lang="tr">Hassas düello gizlilik kontrolleri</span></li>
-            <li><span lang="en">Daily reminders and duel notifications</span><span lang="tr">Günlük hatırlatıcılar ve düello bildirimleri</span></li>
-          </ul>
-          <ul class="feature-list muted">
-            <li><span lang="en">Includes ads</span><span lang="tr">Reklam içerir</span></li>
-            <li><span lang="en">2 streak freeze capacity</span><span lang="tr">2 streak freeze kapasitesi</span></li>
-            <li><span lang="en">Emoji / icon avatar baseline</span><span lang="tr">Emoji / ikon avatar tabanı</span></li>
-          </ul>
-          <a class="btn btn--ghost btn--block" href="#waitlist"><span lang="en">Join the waitlist</span><span
-              lang="tr">Bekleme listesine katıl</span></a>
-        </div>
-
-        <!-- Premium -->
-        <div class="plan plan--premium">
-          <div class="plan__name lime">Premium</div>
-          <div class="plan__tagline"><span lang="en">Unlimited active duels, no ads, and deeper stats.</span><span lang="tr">Sınırsız aktif düello, reklamsız kullanım ve ayrıntılı istatistikler.</span></div>
-
-          <div class="bill-toggle" hidden>
-            <button type="button" data-plan="monthly"><span lang="en">Monthly</span><span
-                lang="tr">Aylık</span></button>
-            <button type="button" data-plan="yearly" class="active"><span lang="en">Yearly</span><span
-                lang="tr">Yıllık</span> <span class="save">-50%</span></button>
-            <button type="button" data-plan="lifetime"><span lang="en">Lifetime</span><span lang="tr">Ömür
-                boyu</span></button>
-          </div>
-
-          <div class="plan__price" data-price="monthly" style="display:none">
-            <span class="amt lime"><span lang="en">Coming soon</span><span lang="tr">Yakında</span></span><span class="per">/ <span lang="en">month</span><span
-                lang="tr">ay</span></span>
-          </div>
-          <div class="plan__price" data-price="yearly">
-            <span class="amt lime"><span lang="en">Coming soon</span><span lang="tr">Yakında</span></span>
-          </div>
-          <div class="plan__price" data-price="lifetime" style="display:none">
-            <span class="amt lime"><span lang="en">Coming soon</span><span lang="tr">Yakında</span></span><span class="per"><span lang="en">one-time</span><span lang="tr">tek
-                seferlik</span></span>
-          </div>
-
-          <ul class="feature-list">
-            <li><span lang="en">Everything in Free</span><span lang="tr">Ücretsiz'deki her şey</span></li>
-            <li><span lang="en"><strong>Unlimited</strong> active duels</span><span lang="tr"><strong>Sınırsız</strong>
-                aktif düello</span></li>
-            <li><span lang="en">Photo avatars with 3-day grace retention</span><span lang="tr">3 günlük grace korumalı fotoğraf avatar</span></li>
-            <li><span lang="en">Advanced stats &amp; history</span><span lang="tr">Gelişmiş istatistik &amp; geçmiş</span></li>
-            <li><span lang="en">Completely ad-free</span><span lang="tr">Tamamen reklamsız</span></li>
-            <li><span lang="en">Higher streak freeze capacity</span><span lang="tr">Daha yüksek streak freeze kapasitesi</span></li>
-            <li><span lang="en">Store-backed plans and benefits shown from the app at release</span><span lang="tr">Mağaza tabanlı plan ve faydalar release sırasında uygulamadan gösterilir</span></li>
-          </ul>
-          <a class="btn btn--primary btn--block" href="#waitlist"><span lang="en">Join the waitlist</span><span
-              lang="tr">Bekleme listesine katıl</span></a>
-          <div class="plan__note"><span lang="en">Official products, trials, and localized prices will appear only through App Store or Google Play when release listings are ready.</span><span lang="tr">Resmi ürünler, denemeler ve yerelleştirilmiş fiyatlar yalnız release listeleri hazır olduğunda App Store veya Google Play üzerinden görünür.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== FINAL CTA ===================== -->
-  <section class="section cta-final">
-    <span class="glow glow--lime"></span>
-    <div class="container">
-      <h2>
-        <span lang="en">Try it with someone<br />you trust.</span>
-        <span lang="tr">Güvendiğin biriyle<br />dene.</span>
-      </h2>
-      <p>
-        <span lang="en">Leave your email. When access opens, we'll send the link.</span>
-        <span lang="tr">E-postanı bırak. Erişim açıldığında bağlantıyı gönderelim.</span>
-      </p>
-      <div style="display: flex; justify-content: center; margin-top: 32px;">
-        <form class="waitlist-form" action="https://formspree.io/f/mbdejlkb" method="POST">
-          <label class="waitlist-form__label" for="footer-waitlist-email"><span lang="en">Email address</span><span lang="tr">E-posta adresi</span></label>
-          <div class="waitlist-form__row">
-            <input id="footer-waitlist-email" type="email" name="email" class="input" placeholder="Your email address" required />
-            <button type="submit" class="btn btn--primary">
-              <span lang="en">Join the waitlist</span><span lang="tr">Bekleme listesine katıl</span>
-            </button>
-          </div>
-          <p class="waitlist-form__note" style="text-align: center;">
-            <span lang="en">We'll email you when new slots open. No spam.</span>
-            <span lang="tr">Yeni slot açıldığında haber veririz. Spam yok.</span>
+          <p class="stores"><span lang="en">Coming soon to</span><span lang="tr">Yakında:</span>
+            <span class="store" data-store-badge aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.04c-.03-2.6 2.13-3.85 2.22-3.91-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.94-3.94.94-.81 0-2.07-.92-3.4-.89-1.75.03-3.36 1.02-4.26 2.58-1.82 3.16-.46 7.83 1.3 10.39.86 1.25 1.89 2.66 3.23 2.61 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.39.81 1.4-.02 2.29-1.28 3.14-2.54.99-1.46 1.4-2.87 1.42-2.94-.03-.01-2.72-1.04-2.75-4.13zM14.47 4.5c.72-.87 1.2-2.08 1.07-3.28-1.03.04-2.28.69-3.02 1.56-.66.77-1.24 2-1.08 3.18 1.15.09 2.33-.59 3.03-1.46z"/></svg>App Store</span>
+            <span class="store" data-store-badge aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.5L21 12.7c.5-.3.5-1 0-1.3L4.900 2.100c-.4-.3-.9 0-.9.5z"/></svg>Google Play</span>
           </p>
-          <p class="waitlist-form__status" aria-live="polite" data-form-status></p>
-        </form>
+        </div>
       </div>
+
+      <div class="hero__phone">
+        <img lang="en" src="assets/mockup-full.webp?v=20261225" width="682" height="1388" fetchpriority="high" decoding="async" alt="Holdout home screen: a 10-day streak and a live running duel, 11 days against 8" />
+        <img lang="tr" src="assets/mockup-full-tr.webp?v=20261225" width="682" height="1388" loading="lazy" decoding="async" alt="Holdout ana ekranı: 10 günlük seri ve 11'e 8 süren canlı bir koşu düellosu" />
+      </div>
+    </div>
+
+    <div class="lanes" aria-hidden="true">
+      <div class="lane lane--you" style="--days:11"><span class="lane__run"><span class="lane__name"><span lang="en">You</span><span lang="tr">Sen</span></span><b>11</b></span></div>
+      <div class="lane lane--rival" style="--days:8"><span class="lane__run"><span class="lane__name"><span lang="en">Rival</span><span lang="tr">Rakip</span></span><b>8</b></span></div>
+    </div>
+  </section>
+
+  <!-- WINNING RULES -->
+  <section class="duel" id="winning">
+    <div class="container">
+      <div class="duel__head">
+        <h2><span lang="en">Competition starts it. Completion wins it.</span><span lang="tr">Rekabet başlatır. Tamamlamak kazandırır.</span></h2>
+        <p><span lang="en">A Holdout duel can end three ways. Decide who makes it to day 21 and see what happens.</span><span lang="tr">Bir Holdout düellosu üç şekilde bitebilir. 21. güne kimin ulaştığını seç, sonucu gör.</span></p>
+      </div>
+
+      <div class="board" data-board data-you="1" data-rival="1">
+        <div class="board__row board__row--you">
+          <button type="button" class="switch" role="switch" aria-checked="true" data-player="you"><i aria-hidden="true"></i><span class="switch__on"><span lang="en">You finish</span><span lang="tr">Sen bitirirsin</span></span><span class="switch__off"><span lang="en">You miss a day</span><span lang="tr">Sen bir gün kaçırırsın</span></span></button>
+          <div class="days" data-days="you" data-miss="15" aria-hidden="true"></div>
+        </div>
+        <div class="board__row board__row--rival">
+          <button type="button" class="switch" role="switch" aria-checked="true" data-player="rival"><i aria-hidden="true"></i><span class="switch__on"><span lang="en">Rival finishes</span><span lang="tr">Rakibin bitirir</span></span><span class="switch__off"><span lang="en">Rival misses a day</span><span lang="tr">Rakibin bir gün kaçırır</span></span></button>
+          <div class="days" data-days="rival" data-miss="10" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="outcomes" data-outcomes>
+        <article class="outcome is-active" data-outcome="both">
+          <h3><span lang="en">Co-Win: you both win</span><span lang="tr">Ortak galibiyet: ikiniz de kazanırsınız</span></h3>
+          <p><span lang="en">Both of you get the win and 100 victory XP. Spark duels can pay each player back 1.5× their stake.</span><span lang="tr">İkiniz de galibiyeti ve 100 galibiyet XP'sini alırsınız. Spark bahisli düellolar iki tarafa da bahsinin 1.5× karşılığını verebilir.</span></p>
+        </article>
+        <article class="outcome" data-outcome="one">
+          <h3><span lang="en">One finishes, one wins</span><span lang="tr">Bir kişi bitirir, o kazanır</span></h3>
+          <p><span lang="en">Whoever completes the duel takes it. If Spark was on the line, the single winner receives the full Spark pot.</span><span lang="tr">Düelloyu tamamlayan kazanır. Ortada Spark varsa tek kazanan tüm Spark havuzunu alır.</span></p>
+        </article>
+        <article class="outcome" data-outcome="none">
+          <h3><span lang="en">Neither finishes, nobody wins</span><span lang="tr">Kimse bitirmez, kimse kazanmaz</span></h3>
+          <p><span lang="en">No winner and no reward. Reset and come back with a new challenge.</span><span lang="tr">Kazanan da ödül de yok. Sıfırlayın, yeni bir düelloyla dönün.</span></p>
+        </article>
+      </div>
+      <p class="sr-only" aria-live="polite" data-board-status></p>
+
+      <p class="duel__terms"><span lang="en">The 1.5× return applies to eligible 7+ day wager duels while server rewards are active. Duels with an open dispute, or overlapping wagers between the same two players, are not eligible. Spark and XP are whole numbers, and fractions are rounded up.</span><span lang="tr">1.5× dönüş, sunucu ödülleri etkinken uygun 7+ günlük Spark bahisli düellolarda geçerlidir. Açık itirazı olan düellolar ve aynı iki oyuncunun çakışan bahisleri uygun değildir. Spark ve XP tam sayıdır, kesirler yukarı yuvarlanır.</span></p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="how">
+        <div class="how__intro">
+          <h2><span lang="en">Tracking isn't the hard part. Following through is.</span><span lang="tr">Zor olan takip etmek değil, devam edebilmek.</span></h2>
+          <p><span lang="en">Holdout gives every day a finish line, and someone who notices whether you crossed it.</span><span lang="tr">Holdout her güne bir bitiş çizgisi koyar. O çizgiyi geçip geçmediğini gören biri de olur.</span></p>
+        </div>
+        <ol class="steps">
+          <li><h3><span lang="en">Set the duel</span><span lang="tr">Düelloyu kur</span></h3><p><span lang="en">Pick the habit, how long it runs and a daily goal if it needs one. Add a Spark wager if you want stakes, then send your friend the link.</span><span lang="tr">Alışkanlığı, süreyi ve gerekiyorsa günlük hedefi seç. Heyecan istersen Spark bahsi ekle, sonra bağlantıyı arkadaşına gönder.</span></p></li>
+          <li><h3><span lang="en">Prove your day</span><span lang="tr">Gününü kanıtla</span></h3><p><span lang="en">Take a photo, or log the number: steps, water, pages, reps. Each valid day keeps your streak alive.</span><span lang="tr">Fotoğraf çek ya da sayıyı gir: adım, su, sayfa, tekrar. Geçerli her gün serini ayakta tutar.</span></p></li>
+          <li><h3><span lang="en">Check your rival's</span><span lang="tr">Rakibininkini kontrol et</span></h3><p><span lang="en">You review their proof and they review yours. Approve it or dispute it, then do it again tomorrow.</span><span lang="tr">Sen onun kanıtına bakarsın, o seninkine. Onayla ya da itiraz et, yarın yeniden başla.</span></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section section--flush" id="features">
+    <div class="container">
+      <div class="feature">
+        <div class="feature__copy">
+          <h2><span lang="en">Did they really do it? You decide.</span><span lang="tr">Gerçekten yaptı&nbsp;mı? Kararı sen ver.</span></h2>
+          <p><span lang="en">Photo proof opens full screen, like a story. Approve it in one tap. If something looks off, dispute it and your rival gets the chance to answer.</span><span lang="tr">Fotoğraf kanıtı story gibi tam ekran açılır. Tek dokunuşla onayla. Bir gariplik varsa itiraz et, rakibin de cevap hakkını kullansın.</span></p>
+          <p><span lang="en">You can report proof, block players and keep sensitive duels off the public feed.</span><span lang="tr">Kanıtı bildirebilir, oyuncuları engelleyebilir ve hassas düelloları herkese açık akıştan gizleyebilirsin.</span></p>
+        </div>
+        <div class="proof" data-proof>
+          <svg class="proof__photo" viewBox="0 0 440 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Running track, seen from above">
+            <rect width="440" height="500" fill="#FF6B35"/>
+            <g fill="none" stroke="#FFE9E0" stroke-width="4">
+              <circle cx="-60" cy="560" r="150"/><circle cx="-60" cy="560" r="238"/><circle cx="-60" cy="560" r="326"/><circle cx="-60" cy="560" r="414"/><circle cx="-60" cy="560" r="502"/><circle cx="-60" cy="560" r="590"/>
+            </g>
+            <circle cx="-60" cy="560" r="148" fill="#2E7D4F"/>
+            <path d="M-60 560 L360 90" stroke="#FFE9E0" stroke-width="7" stroke-dasharray="0 152 470 900"/>
+            <g fill="#FFE9E0" font-family="Archivo, sans-serif" font-weight="800" font-size="54" style="font-stretch:62%" text-anchor="middle">
+              <text transform="translate(97 429) rotate(50)">1</text><text transform="translate(154 362) rotate(50)">2</text><text transform="translate(212 296) rotate(50)">3</text><text transform="translate(270 230) rotate(50)">4</text><text transform="translate(328 163) rotate(50)">5</text>
+            </g>
+            <path d="M283 330 l74 58" stroke="#16133A" stroke-opacity=".34" stroke-width="22" stroke-linecap="round"/>
+            <ellipse cx="276" cy="324" rx="25" ry="15" transform="rotate(-38 276 324)" fill="#EFEDFE"/><circle cx="276" cy="324" r="11" fill="#16133A"/>
+          </svg>
+          <div class="proof__bar"><strong><span lang="en">Rival's run</span><span lang="tr">Rakibin koşusu</span></strong><span><span lang="en">Day 8, 8:41 PM</span><span lang="tr">8. gün, 20:41</span></span></div>
+          <div class="proof__actions">
+            <button type="button" class="btn btn--primary" data-verdict="approve"><span lang="en">Approve</span><span lang="tr">Onayla</span></button>
+            <button type="button" class="btn btn--glass" data-verdict="dispute"><span lang="en">Dispute</span><span lang="tr">İtiraz et</span></button>
+          </div>
+          <div class="proof__verdict" aria-live="polite">
+            <p data-when="approve"><span lang="en">Approved. Day 8 counts.</span><span lang="tr">Onaylandı. 8. gün sayıldı.</span></p>
+            <p data-when="dispute"><span lang="en">Disputed. Your rival can answer now.</span><span lang="tr">İtiraz edildi. Rakibin şimdi cevap verebilir.</span></p>
+            <button type="button" data-verdict=""><span lang="en">Undo</span><span lang="tr">Geri al</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature feature--flip">
+        <div class="feature__copy">
+          <h2><span lang="en">A new league race every week.</span><span lang="tr">Her hafta yeni bir lig yarışı.</span></h2>
+          <p><span lang="en">Weekly XP sets your rank. Finish high and you move up a league. Lifetime XP never resets and raises your level.</span><span lang="tr">Sıralamanı haftalık XP belirler. Haftayı yukarıda bitirirsen üst lige çıkarsın. Toplam XP hiç sıfırlanmaz ve seviyeni yükseltir.</span></p>
+          <p><span lang="en">Daily and weekly quests add to both, even on the days your rival stays quiet.</span><span lang="tr">Günlük ve haftalık görevler ikisine de katkı yapar, rakibinin sessiz kaldığı günlerde bile.</span></p>
+        </div>
+        <table class="league">
+          <caption><span lang="en">Example week</span><span lang="tr">Örnek hafta</span></caption>
+          <thead class="sr-only"><tr><th scope="col"><span lang="en">Rank</span><span lang="tr">Sıra</span></th><th scope="col"><span lang="en">Player</span><span lang="tr">Oyuncu</span></th><th scope="col">XP</th></tr></thead>
+          <tbody>
+            <tr style="--w:86%"><td>1</td><th scope="row">Deniz</th><td>910</td></tr>
+            <tr style="--w:74%"><td>2</td><th scope="row">Mert</th><td>780</td></tr>
+            <tr style="--w:60%" class="is-you"><td>3</td><th scope="row"><span lang="en">You</span><span lang="tr">Sen</span></th><td>640</td></tr>
+            <tr style="--w:48%"><td>4</td><th scope="row">Elif</th><td>505</td></tr>
+            <tr style="--w:40%"><td>5</td><th scope="row">Can</th><td>420</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="more">
+        <h2><span lang="en">Also in the app</span><span lang="tr">Uygulamada ayrıca</span></h2>
+        <dl>
+          <div><dt><span lang="en">Solo goals</span><span lang="tr">Solo hedefler</span></dt><dd><span lang="en">Start on your own today and invite a rival later.</span><span lang="tr">Bugün tek başına başla, rakibini sonra davet et.</span></dd></div>
+          <div><dt><span lang="en">Streak freezes</span><span lang="tr">Seri dondurucu</span></dt><dd><span lang="en">Keep a freeze in reserve for the day life gets in the way.</span><span lang="tr">İşlerin araya girdiği gün için yedekte bir dondurucu tut.</span></dd></div>
+          <div><dt>Spark</dt><dd><span lang="en">Earn it from quests and levels. Spend it on wagers, freezes and cosmetics.</span><span lang="tr">Görevlerden ve seviyelerden kazan. Bahiste, dondurucuda ve kozmetiklerde harca.</span></dd></div>
+          <div><dt><span lang="en">Social feed</span><span lang="tr">Sosyal akış</span></dt><dd><span lang="en">Share wins and milestones with everyone, or with friends only.</span><span lang="tr">Galibiyetlerini ve dönüm noktalarını herkesle ya da yalnız arkadaşlarınla paylaş.</span></dd></div>
+          <div><dt><span lang="en">Referral crew</span><span lang="tr">Referans ekibi</span></dt><dd><span lang="en">Invite friends with your link or six-character code and unlock milestones together.</span><span lang="tr">Arkadaşlarını bağlantınla ya da 6 karakterlik kodunla davet et, dönüm noktalarını birlikte açın.</span></dd></div>
+          <div><dt><span lang="en">Reminders</span><span lang="tr">Hatırlatıcılar</span></dt><dd><span lang="en">A nudge before the day ends, and a heads-up when your rival checks in.</span><span lang="tr">Gün bitmeden bir dürtme, rakibin check-in yaptığında bir haber.</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMIUM -->
+  <section class="section section--flush" id="pricing">
+    <div class="container">
+      <div class="plans__head">
+        <h2><span lang="en">Free to play. Premium for more duels.</span><span lang="tr">Oynamak ücretsiz. Daha çok düello için Premium.</span></h2>
+        <p><span lang="en">Premium prices and trials will be shown in the App Store and Google Play when Holdout launches.</span><span lang="tr">Premium fiyatları ve denemeleri, Holdout yayınlandığında App Store ve Google Play'de gösterilecek.</span></p>
+      </div>
+      <table class="plans">
+        <thead><tr><td></td><th scope="col"><span lang="en">Free</span><span lang="tr">Ücretsiz</span></th><th scope="col">Premium</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span lang="en">Active duels</span><span lang="tr">Aktif düello</span></th><td><span lang="en">Up to 2</span><span lang="tr">En fazla 2</span></td><td><span lang="en">Unlimited</span><span lang="tr">Sınırsız</span></td></tr>
+          <tr><th scope="row"><span lang="en">Ads</span><span lang="tr">Reklam</span></th><td><span lang="en">Yes</span><span lang="tr">Var</span></td><td><span lang="en">None</span><span lang="tr">Yok</span></td></tr>
+          <tr><th scope="row"><span lang="en">Streak freezes you can hold</span><span lang="tr">Tutabileceğin seri dondurucu</span></th><td>2</td><td><span lang="en">More</span><span lang="tr">Daha fazla</span></td></tr>
+          <tr><th scope="row"><span lang="en">Avatar</span><span lang="tr">Avatar</span></th><td><span lang="en">Emoji or icon</span><span lang="tr">Emoji veya ikon</span></td><td><span lang="en">Your photo</span><span lang="tr">Kendi fotoğrafın</span></td></tr>
+          <tr><th scope="row"><span lang="en">Advanced stats and history</span><span lang="tr">Gelişmiş istatistik ve geçmiş</span></th><td><span lang="en">No</span><span lang="tr">Yok</span></td><td><span lang="en">Yes</span><span lang="tr">Var</span></td></tr>
+          <tr><th scope="row"><span lang="en">Proof review, leagues, quests, Spark and feed</span><span lang="tr">Kanıt kontrolü, ligler, görevler, Spark ve akış</span></th><td><span lang="en">Yes</span><span lang="tr">Var</span></td><td><span lang="en">Yes</span><span lang="tr">Var</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="closing">
+    <div class="container closing__grid">
+      <h2><span lang="en">Try it with someone you trust.</span><span lang="tr">Güvendiğin biriyle dene.</span></h2>
+      <form class="waitlist-form" action="https://formspree.io/f/mbdejlkb" method="POST">
+        <label for="footer-waitlist-email"><span lang="en">Email address</span><span lang="tr">E-posta adresi</span></label>
+        <div class="waitlist-form__row">
+          <input id="footer-waitlist-email" type="email" name="email" class="input" placeholder="you@example.com" autocomplete="email" required />
+          <button type="submit" class="btn btn--ink"><span lang="en">Join the waitlist</span><span lang="tr">Bekleme listesine katıl</span></button>
+        </div>
+        <p class="waitlist-form__note"><span lang="en">We'll email you the link when access opens. Nothing else.</span><span lang="tr">Erişim açıldığında bağlantıyı göndeririz. Başka bir şey göndermeyiz.</span></p>
+        <p class="waitlist-form__status" aria-live="polite" data-form-status></p>
+      </form>
     </div>
   </section>
   </main>
 
-  <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">
         <div class="footer__brand">
-          <a class="brand" href="index.html">
-            <span style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#fff">HOLD<span
-                style="color:#7BF082">OUT</span></span>
-          </a>
-          <p>
-            <span lang="en">The habit tracker built on rivalry. 1v1 Duels to keep you accountable.</span>
-            <span lang="tr">Rekabet üzerine kurulu alışkanlık takipçisi. Seni sorumlu tutacak 1v1 Düellolar.</span>
-          </p>
+          <a class="brand" href="index.html">HOLDOUT</a>
+          <p><span lang="en">Habit duels between friends. Finish together and you both win.</span><span lang="tr">Arkadaşlar arasında alışkanlık düelloları. Birlikte bitirirseniz ikiniz de kazanırsınız.</span></p>
         </div>
         <div>
           <h3><span lang="en">Product</span><span lang="tr">Ürün</span></h3>
           <ul>
-            <li><a href="#features"><span lang="en">Features</span><span lang="tr">Özellikler</span></a></li>
             <li><a href="#how"><span lang="en">How it works</span><span lang="tr">Nasıl çalışır</span></a></li>
-            <li><a href="#pricing"><span lang="en">Premium</span><span lang="tr">Premium</span></a></li>
+            <li><a href="#features"><span lang="en">Features</span><span lang="tr">Özellikler</span></a></li>
+            <li><a href="#pricing">Premium</a></li>
             <li><a href="#waitlist"><span lang="en">Waitlist</span><span lang="tr">Bekleme listesi</span></a></li>
           </ul>
         </div>
         <div>
           <h3><span lang="en">Support</span><span lang="tr">Destek</span></h3>
           <ul>
-            <li><a href="support.html"><span lang="en">Help &amp; FAQ</span><span lang="tr">Yardım &amp; SSS</span></a>
-            </li>
+            <li><a href="support.html"><span lang="en">Help and FAQ</span><span lang="tr">Yardım ve SSS</span></a></li>
             <li><a href="i/"><span lang="en">Duel invite</span><span lang="tr">Düello daveti</span></a></li>
             <li><a href="referral/"><span lang="en">Referral</span><span lang="tr">Referans</span></a></li>
             <li><a href="mailto:support@hamitcf.com">support@hamitcf.com</a></li>
@@ -592,31 +306,19 @@
         <div>
           <h3><span lang="en">Legal</span><span lang="tr">Yasal</span></h3>
           <ul>
-            <li><a href="privacy.html"><span lang="en">Privacy Policy</span><span lang="tr">Gizlilik
-                  Politikası</span></a></li>
-            <li><a href="terms.html"><span lang="en">Terms of Service</span><span lang="tr">Kullanım Şartları</span></a>
-            </li>
+            <li><a href="privacy.html"><span lang="en">Privacy Policy</span><span lang="tr">Gizlilik Politikası</span></a></li>
+            <li><a href="terms.html"><span lang="en">Terms of Service</span><span lang="tr">Kullanım Şartları</span></a></li>
             <li><a href="delete-account.html"><span lang="en">Delete account</span><span lang="tr">Hesabı sil</span></a></li>
           </ul>
         </div>
       </div>
       <div class="footer__bottom">
-        <span>© <span data-year>2026</span> <strong>HOLD<span class="lime">OUT</span></strong>.
-          <span lang="en">All rights reserved.</span><span lang="tr">Tüm hakları saklıdır.</span>
-        </span>
-        <span class="legal-note">
-          <span lang="en">Apple and App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC.
-            <strong>HOLD<span class="lime">OUT</span></strong> is not affiliated with either. Must be 13 or older to
-            use.</span>
-          <span lang="tr">Apple ve App Store, Apple Inc. ticari markalarıdır. Google Play, Google LLC ticari markasıdır.
-            <strong>HOLD<span class="lime">OUT</span></strong> hiçbiriyle bağlantılı değildir. Kullanmak için 13 yaşında
-            veya daha büyük olunması gerekir.</span>
-        </span>
+        <span>© <span data-year>2026</span> Holdout. <span lang="en">All rights reserved.</span><span lang="tr">Tüm hakları saklıdır.</span></span>
+        <span class="legal-note"><span lang="en">Apple and App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC. Holdout is not affiliated with either. Must be 13 or older to use.</span><span lang="tr">Apple ve App Store, Apple Inc. ticari markalarıdır. Google Play, Google LLC ticari markasıdır. Holdout hiçbiriyle bağlantılı değildir. Kullanmak için 13 yaşında veya daha büyük olunması gerekir.</span></span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=20260804-1"></script>
+  <script src="app.js?v=20261225"></script>
 </body>
-
 </html>
