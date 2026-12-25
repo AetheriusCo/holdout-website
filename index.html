@@ -8,8 +8,7 @@
   <meta name="description"
     content="Build or quit habits through proof-based duels. Complete together for a Co-Win; eligible wager duels can earn a 1.5× Spark return." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#EFEDFE" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#110F2B" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0D0B24" />
   <link rel="canonical" href="https://holdout.hamitcf.com/" />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -49,7 +48,7 @@
     })();
   </script>
   <link rel="preload" href="assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261225" />
+  <link rel="stylesheet" href="styles.css?v=20261226" />
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
 </head>
 <body data-page="home">
@@ -82,6 +81,7 @@
 
   <!-- HERO -->
   <section class="hero">
+    <canvas class="hero__track" data-track aria-hidden="true"></canvas>
     <div class="container hero__grid">
       <div class="hero__copy">
         <h1><span lang="en">Win together, or outlast your rival.</span><span lang="tr">Birlikte kazanın ya da rakibinden uzun dayan.</span></h1>
@@ -103,15 +103,16 @@
         </div>
       </div>
 
-      <div class="hero__phone">
+      <div class="hero__phone" data-tilt>
         <img lang="en" src="assets/mockup-full.webp?v=20261225" width="682" height="1388" fetchpriority="high" decoding="async" alt="Holdout home screen: a 10-day streak and a live running duel, 11 days against 8" />
         <img lang="tr" src="assets/mockup-full-tr.webp?v=20261225" width="682" height="1388" loading="lazy" decoding="async" alt="Holdout ana ekranı: 10 günlük seri ve 11'e 8 süren canlı bir koşu düellosu" />
       </div>
     </div>
 
-    <div class="lanes" aria-hidden="true">
-      <div class="lane lane--you" style="--days:11"><span class="lane__run"><span class="lane__name"><span lang="en">You</span><span lang="tr">Sen</span></span><b>11</b></span></div>
-      <div class="lane lane--rival" style="--days:8"><span class="lane__run"><span class="lane__name"><span lang="en">Rival</span><span lang="tr">Rakip</span></span><b>8</b></span></div>
+    <div class="hero__hud" aria-hidden="true">
+      <span class="hud hud--you"><i></i><span lang="en">You</span><span lang="tr">Sen</span> <b>11</b></span>
+      <span class="hud hud--rival"><i></i><span lang="en">Rival</span><span lang="tr">Rakip</span> <b>8</b></span>
+      <span class="hud hud--day"><span lang="en">Day</span><span lang="tr">Gün</span> <b>11</b>/21</span>
     </div>
   </section>
 
@@ -123,32 +124,41 @@
         <p><span lang="en">A Holdout duel can end three ways. Decide who makes it to day 21 and see what happens.</span><span lang="tr">Bir Holdout düellosu üç şekilde bitebilir. 21. güne kimin ulaştığını seç, sonucu gör.</span></p>
       </div>
 
-      <div class="board" data-board data-you="1" data-rival="1">
-        <div class="board__row board__row--you">
-          <button type="button" class="switch" role="switch" aria-checked="true" data-player="you"><i aria-hidden="true"></i><span class="switch__on"><span lang="en">You finish</span><span lang="tr">Sen bitirirsin</span></span><span class="switch__off"><span lang="en">You miss a day</span><span lang="tr">Sen bir gün kaçırırsın</span></span></button>
-          <div class="days" data-days="you" data-miss="15" aria-hidden="true"></div>
+      <div class="sim" data-sim>
+        <div class="sim__tabs" role="tablist" aria-label="Outcome">
+          <button type="button" role="tab" aria-selected="true" data-scenario="both"><span lang="en">You both finish</span><span lang="tr">İkiniz de bitirirsiniz</span></button>
+          <button type="button" role="tab" aria-selected="false" data-scenario="one"><span lang="en">Your rival slips</span><span lang="tr">Rakibin kaçırır</span></button>
+          <button type="button" role="tab" aria-selected="false" data-scenario="none"><span lang="en">You both slip</span><span lang="tr">İkiniz de kaçırırsınız</span></button>
+          <i class="sim__thumb" aria-hidden="true"></i>
         </div>
-        <div class="board__row board__row--rival">
-          <button type="button" class="switch" role="switch" aria-checked="true" data-player="rival"><i aria-hidden="true"></i><span class="switch__on"><span lang="en">Rival finishes</span><span lang="tr">Rakibin bitirir</span></span><span class="switch__off"><span lang="en">Rival misses a day</span><span lang="tr">Rakibin bir gün kaçırır</span></span></button>
-          <div class="days" data-days="rival" data-miss="10" aria-hidden="true"></div>
-        </div>
-      </div>
 
-      <div class="outcomes" data-outcomes>
-        <article class="outcome is-active" data-outcome="both">
-          <h3><span lang="en">Co-Win: you both win</span><span lang="tr">Ortak galibiyet: ikiniz de kazanırsınız</span></h3>
-          <p><span lang="en">Both of you get the win and 100 victory XP. Spark duels can pay each player back 1.5× their stake.</span><span lang="tr">İkiniz de galibiyeti ve 100 galibiyet XP'sini alırsınız. Spark bahisli düellolar iki tarafa da bahsinin 1.5× karşılığını verebilir.</span></p>
-        </article>
-        <article class="outcome" data-outcome="one">
-          <h3><span lang="en">One finishes, one wins</span><span lang="tr">Bir kişi bitirir, o kazanır</span></h3>
-          <p><span lang="en">Whoever completes the duel takes it. If Spark was on the line, the single winner receives the full Spark pot.</span><span lang="tr">Düelloyu tamamlayan kazanır. Ortada Spark varsa tek kazanan tüm Spark havuzunu alır.</span></p>
-        </article>
-        <article class="outcome" data-outcome="none">
-          <h3><span lang="en">Neither finishes, nobody wins</span><span lang="tr">Kimse bitirmez, kimse kazanmaz</span></h3>
-          <p><span lang="en">No winner and no reward. Reset and come back with a new challenge.</span><span lang="tr">Kazanan da ödül de yok. Sıfırlayın, yeni bir düelloyla dönün.</span></p>
-        </article>
+        <div class="sim__stage" aria-hidden="true">
+          <div class="sim__day"><span lang="en">Day</span><span lang="tr">Gün</span><b data-sim-day>21</b><small>/ 21</small></div>
+          <div class="sim__lanes">
+            <div class="sim__lane" data-lane="you"><span class="sim__who"><span lang="en">You</span><span lang="tr">Sen</span></span><div class="sim__track"><i class="sim__trail"></i><i class="sim__head"></i><i class="sim__x"></i></div></div>
+            <div class="sim__lane" data-lane="rival"><span class="sim__who"><span lang="en">Rival</span><span lang="tr">Rakip</span></span><div class="sim__track"><i class="sim__trail"></i><i class="sim__head"></i><i class="sim__x"></i></div></div>
+            <div class="sim__ticks"><span>1</span><span>7</span><span>14</span><span>21</span></div>
+            <i class="sim__finish"></i>
+            <i class="sim__burst"></i>
+          </div>
+        </div>
+
+        <div class="outcomes" data-outcomes>
+          <article class="outcome is-active" data-outcome="both">
+            <h3><span lang="en">Co-Win: you both win</span><span lang="tr">Ortak galibiyet: ikiniz de kazanırsınız</span></h3>
+            <p><span lang="en">Both of you get the win and 100 victory XP. Spark duels can pay each player back 1.5× their stake.</span><span lang="tr">İkiniz de galibiyeti ve 100 galibiyet XP'sini alırsınız. Spark bahisli düellolar iki tarafa da bahsinin 1.5× karşılığını verebilir.</span></p>
+          </article>
+          <article class="outcome" data-outcome="one">
+            <h3><span lang="en">One finishes, one wins</span><span lang="tr">Bir kişi bitirir, o kazanır</span></h3>
+            <p><span lang="en">Whoever completes the duel takes it. If Spark was on the line, the single winner receives the full Spark pot.</span><span lang="tr">Düelloyu tamamlayan kazanır. Ortada Spark varsa tek kazanan tüm Spark havuzunu alır.</span></p>
+          </article>
+          <article class="outcome" data-outcome="none">
+            <h3><span lang="en">Neither finishes, nobody wins</span><span lang="tr">Kimse bitirmez, kimse kazanmaz</span></h3>
+            <p><span lang="en">No winner and no reward. Reset and come back with a new challenge.</span><span lang="tr">Kazanan da ödül de yok. Sıfırlayın, yeni bir düelloyla dönün.</span></p>
+          </article>
+        </div>
+        <p class="sr-only" aria-live="polite" data-board-status></p>
       </div>
-      <p class="sr-only" aria-live="polite" data-board-status></p>
 
       <p class="duel__terms"><span lang="en">The 1.5× return applies to eligible 7+ day wager duels while server rewards are active. Duels with an open dispute, or overlapping wagers between the same two players, are not eligible. Spark and XP are whole numbers, and fractions are rounded up.</span><span lang="tr">1.5× dönüş, sunucu ödülleri etkinken uygun 7+ günlük Spark bahisli düellolarda geçerlidir. Açık itirazı olan düellolar ve aynı iki oyuncunun çakışan bahisleri uygun değildir. Spark ve XP tam sayıdır, kesirler yukarı yuvarlanır.</span></p>
     </div>
@@ -181,20 +191,12 @@
           <p><span lang="en">You can report proof, block players and keep sensitive duels off the public feed.</span><span lang="tr">Kanıtı bildirebilir, oyuncuları engelleyebilir ve hassas düelloları herkese açık akıştan gizleyebilirsin.</span></p>
         </div>
         <div class="proof" data-proof>
-          <svg class="proof__photo" viewBox="0 0 440 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Running track, seen from above">
-            <rect width="440" height="500" fill="#FF6B35"/>
-            <g fill="none" stroke="#FFE9E0" stroke-width="4">
-              <circle cx="-60" cy="560" r="150"/><circle cx="-60" cy="560" r="238"/><circle cx="-60" cy="560" r="326"/><circle cx="-60" cy="560" r="414"/><circle cx="-60" cy="560" r="502"/><circle cx="-60" cy="560" r="590"/>
-            </g>
-            <circle cx="-60" cy="560" r="148" fill="#2E7D4F"/>
-            <path d="M-60 560 L360 90" stroke="#FFE9E0" stroke-width="7" stroke-dasharray="0 152 470 900"/>
-            <g fill="#FFE9E0" font-family="Archivo, sans-serif" font-weight="800" font-size="54" style="font-stretch:62%" text-anchor="middle">
-              <text transform="translate(97 429) rotate(50)">1</text><text transform="translate(154 362) rotate(50)">2</text><text transform="translate(212 296) rotate(50)">3</text><text transform="translate(270 230) rotate(50)">4</text><text transform="translate(328 163) rotate(50)">5</text>
-            </g>
-            <path d="M283 330 l74 58" stroke="#16133A" stroke-opacity=".34" stroke-width="22" stroke-linecap="round"/>
-            <ellipse cx="276" cy="324" rx="25" ry="15" transform="rotate(-38 276 324)" fill="#EFEDFE"/><circle cx="276" cy="324" r="11" fill="#16133A"/>
-          </svg>
-          <div class="proof__bar"><strong><span lang="en">Rival's run</span><span lang="tr">Rakibin koşusu</span></strong><span><span lang="en">Day 8, 8:41 PM</span><span lang="tr">8. gün, 20:41</span></span></div>
+          <picture>
+            <source srcset="assets/proof-run.webp" type="image/webp" />
+            <img class="proof__photo" src="assets/proof-run.jpg" width="880" height="1100" loading="lazy" decoding="async" alt="" />
+          </picture>
+          <div class="proof__progress" aria-hidden="true"><i></i></div>
+          <div class="proof__bar"><span class="proof__avatar" aria-hidden="true">D</span><strong><span lang="en">Rival's run</span><span lang="tr">Rakibin koşusu</span></strong><span><span lang="en">Day 8, 8:41 PM</span><span lang="tr">8. gün, 20:41</span></span></div>
           <div class="proof__actions">
             <button type="button" class="btn btn--primary" data-verdict="approve"><span lang="en">Approve</span><span lang="tr">Onayla</span></button>
             <button type="button" class="btn btn--glass" data-verdict="dispute"><span lang="en">Dispute</span><span lang="tr">İtiraz et</span></button>
@@ -263,13 +265,14 @@
 
   <!-- FINAL CTA -->
   <section class="closing">
+    <div class="meet" aria-hidden="true"><i class="meet__you"></i><i class="meet__rival"></i><b>21</b></div>
     <div class="container closing__grid">
       <h2><span lang="en">Try it with someone you trust.</span><span lang="tr">Güvendiğin biriyle dene.</span></h2>
       <form class="waitlist-form" action="https://formspree.io/f/mbdejlkb" method="POST">
         <label for="footer-waitlist-email"><span lang="en">Email address</span><span lang="tr">E-posta adresi</span></label>
         <div class="waitlist-form__row">
           <input id="footer-waitlist-email" type="email" name="email" class="input" placeholder="you@example.com" autocomplete="email" required />
-          <button type="submit" class="btn btn--ink"><span lang="en">Join the waitlist</span><span lang="tr">Bekleme listesine katıl</span></button>
+          <button type="submit" class="btn btn--primary"><span lang="en">Join the waitlist</span><span lang="tr">Bekleme listesine katıl</span></button>
         </div>
         <p class="waitlist-form__note"><span lang="en">We'll email you the link when access opens. Nothing else.</span><span lang="tr">Erişim açıldığında bağlantıyı göndeririz. Başka bir şey göndermeyiz.</span></p>
         <p class="waitlist-form__status" aria-live="polite" data-form-status></p>
@@ -319,6 +322,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261225"></script>
+  <script src="app.js?v=20261226"></script>
+  <script src="assets/js/track.js?v=20261226" defer></script>
 </body>
 </html>

@@ -134,50 +134,91 @@
     }, 20);
   });
 
-  /* ---------- Duel board: who reaches day 21? ---------- */
-  var board = document.querySelector("[data-board]");
-  if (board) {
+  /* ---------- Race simulator: three ways a duel can end ---------- */
+  var sim = document.querySelector("[data-sim]");
+  if (sim) {
     var DAYS = 21;
-    var outcomes = document.querySelector("[data-outcomes]");
-    var boardStatus = document.querySelector("[data-board-status]");
+    // the day each player misses (22 = never)
+    var PLAN = { both: { you: 22, rival: 22 }, one: { you: 22, rival: 13 }, none: { you: 15, rival: 10 } };
+    var reduceMotion = false; // the race only runs when asked to or when reached: it stays on for everyone
+    var tabs = sim.querySelectorAll("[data-scenario]");
+    var dayEl = sim.querySelector("[data-sim-day]");
+    var simStatus = sim.querySelector("[data-board-status]");
+    var lanes = { you: sim.querySelector('[data-lane="you"]'), rival: sim.querySelector('[data-lane="rival"]') };
+    var raf = 0, current = "both";
 
-    board.querySelectorAll("[data-days]").forEach(function (row) {
-      for (var d = 1; d <= DAYS; d++) {
-        var cell = document.createElement("span");
-        cell.textContent = d;
-        cell.style.setProperty("--i", d);
-        row.appendChild(cell);
-      }
-    });
-
-    var renderBoard = function (announce) {
-      var finished = 0;
-      board.querySelectorAll("[data-player]").forEach(function (control) {
-        var done = control.getAttribute("aria-checked") === "true";
-        var row = board.querySelector('[data-days="' + control.getAttribute("data-player") + '"]');
-        var miss = done ? DAYS + 1 : Number(row.getAttribute("data-miss"));
-        if (done) finished++;
-        Array.prototype.forEach.call(row.children, function (cell, index) {
-          cell.className = index + 1 < miss ? "is-done" : index + 1 === miss ? "is-miss" : "";
-        });
-      });
-      var result = ["none", "one", "both"][finished];
-      outcomes.querySelectorAll("[data-outcome]").forEach(function (el) {
-        var active = el.getAttribute("data-outcome") === result;
-        el.classList.toggle("is-active", active);
-        if (active && announce) {
-          boardStatus.textContent = el.querySelector('h3 [lang="' + (currentLang() === "tr" ? "tr" : "en") + '"]').textContent;
-        }
+    var place = function (lane, day, miss) {
+      var reached = Math.min(day, miss - 1);
+      var x = (reached / DAYS) * 100;
+      lane.style.setProperty("--x", x + "%");
+      lane.classList.toggle("is-out", day >= miss);
+      lane.classList.toggle("is-home", reached >= DAYS);
+      lane.style.setProperty("--mx", ((miss - 0.5) / DAYS) * 100 + "%");
+    };
+    var settle = function (scenario) {
+      sim.setAttribute("data-result", scenario);
+      sim.querySelectorAll("[data-outcome]").forEach(function (el) {
+        var on = el.getAttribute("data-outcome") === scenario;
+        el.classList.toggle("is-active", on);
+        if (on && simStatus) simStatus.textContent = el.querySelector('h3 [lang="' + (currentLang() === "tr" ? "tr" : "en") + '"]').textContent;
       });
     };
-
-    board.addEventListener("click", function (e) {
-      var control = e.target.closest("[data-player]");
-      if (!control) return;
-      control.setAttribute("aria-checked", control.getAttribute("aria-checked") === "true" ? "false" : "true");
-      renderBoard(true);
+    var play = function (scenario, instant) {
+      cancelAnimationFrame(raf);
+      current = scenario;
+      var plan = PLAN[scenario];
+      sim.removeAttribute("data-result");
+      tabs.forEach(function (t, i) {
+        var on = t.getAttribute("data-scenario") === scenario;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        if (on) { sim.style.setProperty("--tab", i); sim.setAttribute("data-tab", i); }
+      });
+      var dur = 2600, t0 = performance.now();
+      var step = function (now) {
+        var u = instant ? 1 : Math.min(1, (now - t0) / dur);
+        var e = u < 1 ? 1 - Math.pow(1 - u, 2.2) : 1;
+        var day = e * DAYS;
+        dayEl.textContent = String(Math.max(1, Math.round(day)));
+        place(lanes.you, day, plan.you); place(lanes.rival, day, plan.rival);
+        if (u < 1) raf = requestAnimationFrame(step); else settle(scenario);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { play(t.getAttribute("data-scenario"), reduceMotion); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        var list = Array.prototype.slice.call(tabs), i = list.indexOf(t);
+        var n = list[(i + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
+        n.focus(); n.click();
+      });
     });
-    renderBoard(false);
+    // the first race runs when the section comes into view
+    place(lanes.you, 0, 22); place(lanes.rival, 0, 22); dayEl.textContent = "1";
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      var io = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        io.disconnect(); play(current, false);
+      }, { threshold: 0.45 });
+      io.observe(sim);
+    } else { play(current, true); }
+  }
+
+  /* ---------- The phone leans toward the pointer ---------- */
+  var tilt = document.querySelector("[data-tilt]");
+  if (tilt && window.matchMedia("(hover: hover)").matches) {
+    var tr = 0, tl = 0;
+    window.addEventListener("pointermove", function (e) {
+      var r = tilt.getBoundingClientRect();
+      var x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+      var y = (e.clientY - (r.top + r.height / 3)) / window.innerHeight;
+      cancelAnimationFrame(tl);
+      tl = requestAnimationFrame(function () {
+        tilt.style.setProperty("--ry", (x * 14).toFixed(2) + "deg");
+        tilt.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+        tilt.style.setProperty("--sx", (50 + x * 120).toFixed(1) + "%");
+      });
+    }, { passive: true });
   }
 
   /* ---------- Proof review demo ---------- */
@@ -192,6 +233,25 @@
       // The pressed button is now hidden, so move focus to its counterpart
       proof.querySelector(verdict ? '[data-verdict=""]' : '[data-verdict="approve"]').focus({ preventScroll: true });
     });
+  }
+
+  /* ---------- Reveal on arrival ---------- */
+  var revealSel = "main h2, .duel__head p, .how__intro p, .feature__copy p, .plans__head p, .sim, .steps li, .proof, .league, .plans, .more dl > div, .meet, .closing .waitlist-form";
+  var toReveal = document.querySelectorAll(revealSel);
+  if ("IntersectionObserver" in window) {
+    var groups = new Map();
+    toReveal.forEach(function (el) {
+      if (!el.classList.contains("meet")) el.classList.add("reveal");
+      var parent = el.parentElement, n = groups.get(parent) || 0;
+      el.style.setProperty("--d", String(n)); groups.set(parent, n + 1);
+    });
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in"); rio.unobserve(en.target);
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+    toReveal.forEach(function (el) { rio.observe(el); });
   }
 
   /* ---------- Footer year ---------- */
