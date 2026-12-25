@@ -2,42 +2,45 @@
   <a href="https://holdout.hamitcf.com/"><img src="og-image.png" alt="HOLDOUT" width="100%"></a>
 </p>
 
-<h1 align="center">First to give up loses.</h1>
+<h1 align="center">Win together, or outlast your rival.</h1>
 
 <p align="center">
-  Holdout turns your habits into a 1-on-1 duel with a friend.<br>
-  Same goal, a check-in every day, and whoever breaks the streak first loses.
+  Holdout turns a habit into a 1-on-1 race with a friend.<br>
+  Build a good one or quit a bad one. Just show up every day, with proof.
 </p>
 
 <p align="center">
-  <a href="https://holdout.hamitcf.com/"><b>Visit holdout.hamitcf.com →</b></a>
+  <a href="https://holdout.hamitcf.com/#waitlist"><b>Join the waitlist →</b></a><br>
+  <sub>Coming soon on the App Store and Google Play</sub>
 </p>
 
 <table>
 <tr>
-<td width="42%" align="center">
-<img src="assets/mockup-full.png" alt="Holdout home screen: a live workout duel, you on 11 days and John on 10, with a warning that you haven't checked in today" width="100%">
+<td width="40%" align="center">
+<img src="assets/readme-app.png" alt="Holdout home screen: a 10-day streak with every day checked, and a live running duel at 11 days against 8" width="270">
 </td>
-<td width="58%" valign="middle">
-<h3>Willpower is weak. Rivalry isn't.</h3>
-<p>Most habit apps leave you on your own, and motivation fades within days. Holdout gives you someone you refuse to lose to.</p>
-<p>⚔️ <b>Duels</b><br>Challenge a friend with a link or a 4-digit code, and prove it with a photo.</p>
-<p>🔥 <b>Solo habits</b><br>Keep a private streak on your own schedule. No rival needed.</p>
-<p>🚭 <b>Quit goals</b><br>Count your clean days and celebrate every milestone.</p>
-<p>🏆 <b>Weekly leagues</b><br>Earn points and climb from Bronze to Diamond.</p>
+<td width="60%" valign="middle">
+<h3>Tracking isn't the hard part. Following through is.</h3>
+<p>Holdout gives every day a finish line, and someone who notices whether you crossed it.</p>
+<p>⚔️ <b>1v1 duels</b><br>Race a friend on the same habit and watch the rivalry move day by day.</p>
+<p>📸 <b>Proof, not promises</b><br>Check in with a photo. Your rival approves it or disputes it.</p>
+<p>🔥 <b>Solo goals</b><br>Start on your own and invite a rival later.</p>
+<p>🏆 <b>Weekly leagues</b><br>Earn XP, level up and climb the ranks every week.</p>
 </td>
 </tr>
 </table>
 
-## How a duel works
+## Competition starts it. Completion wins it.
 
-1. **Pick a habit.** Running, reading, water, anything. 21 days is a good start.
-2. **Invite your rival.** The duel can't begin without them.
-3. **Show up every day.** Break your streak and they win.
+| If you… | Then… |
+|---|---|
+| 🤝 **both finish** | you both win |
+| 👑 **finish and they don't** | you take the win |
+| 💤 **both drop out** | nobody wins, so come back with a new challenge |
 
 <p align="center">
   <br>
-  <b>Who would you hate to lose to?</b><br>
+  <b>Try it with someone you trust.</b><br>
   <a href="https://holdout.hamitcf.com/">holdout.hamitcf.com</a>
 </p>
 
