@@ -2,7 +2,7 @@
 
 Marketing, support, and legal website for **Holdout** — the habit tracker that turns discipline into a duel. Challenge a friend, check in every day, and whoever breaks the streak first loses.
 
-🌐 Intended domain: **holdout.site**
+🌐 holdout.hamitcf.com
 
 ## Pages
 
