@@ -1,42 +1,45 @@
-<p align="center">
-  <a href="https://holdout.hamitcf.com/"><img src="og-image.png" alt="HOLDOUT" width="100%"></a>
-</p>
+# Holdout Website
 
-<h1 align="center">Win together, or outlast your rival.</h1>
+Marketing, support, and legal website for **Holdout** — the proof-based habit arena where rivals can also complete and win together.
 
-<p align="center">
-  Holdout turns a habit into a 1-on-1 race with a friend.<br>
-  Build a good one or quit a bad one. Just show up every day, with proof.
-</p>
+Live domain: **holdout.hamitcf.com**
 
 <p align="center">
   <a href="https://holdout.hamitcf.com/#waitlist"><b>Join the waitlist →</b></a><br>
   <sub>Coming soon on the App Store and Google Play</sub>
 </p>
 
-<table>
-<tr>
-<td width="40%" align="center">
-<img src="assets/readme-app.png" alt="Holdout home screen: a 10-day streak with every day checked, and a live running duel at 11 days against 8" width="270">
-</td>
-<td width="60%" valign="middle">
-<h3>Tracking isn't the hard part. Following through is.</h3>
-<p>Holdout gives every day a finish line, and someone who notices whether you crossed it.</p>
-<p>⚔️ <b>1v1 duels</b><br>Race a friend on the same habit and watch the rivalry move day by day.</p>
-<p>📸 <b>Proof, not promises</b><br>Check in with a photo. Your rival approves it or disputes it.</p>
-<p>🔥 <b>Solo goals</b><br>Start on your own and invite a rival later.</p>
-<p>🏆 <b>Weekly leagues</b><br>Earn XP, level up and climb the ranks every week.</p>
-</td>
-</tr>
-</table>
+| File | Purpose |
+|------|---------|
+| `index.html` | Waitlist-first landing page with Co-Win rules, current features, and release posture |
+| `support.html` | Support center / FAQ — App Store **Support URL** |
+| `privacy.html` | Privacy Policy — App Store requirement |
+| `terms.html` | Terms of Service (incl. auto-renewable subscription disclosure) |
+| `delete-account.html` | Public account-deletion instructions |
+| `i/index.html` | Duel invite fallback |
+| `referral/index.html` | Referral universal-link fallback |
+| `.well-known/apple-app-site-association` | iOS universal-link verification |
+| `styles.css` | Design system (colors, typography, components) |
+| `app.js` | Bilingual toggle, FAQ accordion, pricing toggle, animations |
+| `og-home-20260723.png` | 1200×630 landing-page social preview |
+| `og-duel-20260723.png` | 1200×630 duel-invite social preview |
+| `og-referral-20260723.png` | 1200×630 referral social preview |
 
 ## Competition starts it. Completion wins it.
 
-| If you… | Then… |
-|---|---|
-| 🤝 **both finish** | you both win |
-| 👑 **finish and they don't** | you take the win |
-| 💤 **both drop out** | nobody wins, so come back with a new challenge |
+- **Bilingual** EN / TR — language toggle in the nav, preference saved in `localStorage`
+- Fully static — no build step, no dependencies
+- Responsive, dark "competitive energy" design
+- Fonts: Bebas Neue + Plus Jakarta Sans
+- Store badges remain disabled and marked Coming soon until official listings exist
+
+## Verify
+
+```bash
+node scripts/verify-site.mjs
+```
+
+The verifier checks product claims, EN/TR Co-Win and reward rules, waitlist/store posture, internal links/assets, accessibility hooks, metadata, and invite/referral fallback contracts.
 
 <p align="center">
   <br>
@@ -44,6 +47,32 @@
   <a href="https://holdout.hamitcf.com/">holdout.hamitcf.com</a>
 </p>
 
-<p align="center">
-  <sub>This is the home of the Holdout website. Made by <a href="https://hamitcf.com">Hamit Can Fındık</a> · <a href="https://holdout.hamitcf.com/support.html">Support</a> · <a href="https://holdout.hamitcf.com/privacy.html">Privacy</a> · <a href="https://holdout.hamitcf.com/terms.html">Terms</a></sub>
-</p>
+```bash
+python -m http.server 4321
+# then open http://localhost:4321/index.html
+```
+
+## Deploy (GitHub Pages)
+
+Production is served from the separate public `hamitcf1/holdout` repository's `waitlist` branch. Sync this folder to that branch to deploy.
+
+The custom domain is configured through `CNAME` and GitHub Pages settings.
+
+## Sync contract
+
+`holdout-app-original/desktop-website` is the canonical website snapshot kept with the app release. Before deploying the public website, sync that directory into this repository and review the resulting diff:
+
+```bash
+rsync -av --exclude .DS_Store ../holdout-app-original/desktop-website/ ./
+git diff --check
+```
+
+When app features, pricing, legal disclosures, deep links, or social metadata change, update the canonical snapshot and this public repository in the same release.
+
+## Before App Store submission
+
+Add official App Store / Google Play links once the listings are approved. Have the legal pages reviewed by a professional before launch.
+
+---
+
+Apple and App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC. Holdout is not affiliated with either.
